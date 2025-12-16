@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бикини Боттом - Патрик мод</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(to bottom, #87CEEB, #20B2AA);
+            color: #000080;
+            text-align: center;
+            min-height: 100vh;
+            transition: all 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/cd1699c1-baaa-4632-8a2f-c609bcb3cb0e/djnu1oa-147970c1-d3e3-4ade-9d6e-34d11ff71c31.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi9jZDE2OTljMS1iYWFhLTQ2MzItOGEyZi1jNjA5YmNiM2NiMGUvZGpudTFvYS0xNDc5NzBjMS1kM2UzLTRhZGUtOWQ2ZS0zNGQxMWZmNzFjMzEucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.20KYriCpSHxavqTOt9RhWCuyECPjtt5zGwUPVGq7S8M') center/cover no-repeat;
+            opacity: 0.4;
+            z-index: -1;
+            transition: all 1s ease;
+        }
+
+        h1 {
+            font-size: 3em;
+            text-shadow: 2px 2px 4px #fff;
+            margin: 40px 0;
+            animation: wave 3s infinite;
+        }
+
+        @keyframes wave {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        .gallery {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        #image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            border-radius: 15px;
+            box-shadow: 0 0 15px #000;
+        }
+
+        .buttons {
+            margin: 20px 0;
+        }
+
+        button {
+            font-size: 1.5em;
+            padding: 10px 30px;
+            margin: 0 20px;
+            background: #FFD700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        #patrick-btn {
+            background: #FF69B4;
+            color: white;
+            font-weight: bold;
+        }
+
+        body.patrick-mode {
+            background: #FFC0CB !important;
+            color: #FF1493;
+        }
+
+        body.patrick-mode::before {
+            background: radial-gradient(circle, #FFB6C1, #FF69B4);
+            opacity: 0.8;
+        }
+
+        .patrick-text {
+            position: absolute;
+            font-size: 2em;
+            font-weight: bold;
+            color: #FF1493;
+            pointer-events: none;
+            animation: float 10s infinite linear;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 1; }
+        }
+
+        .bubble {
+            position: absolute;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            animation: rise 10s infinite linear;
+            opacity: 0.6;
+        }
+
+        @keyframes rise {
+            0% { bottom: -50px; transform: translateX(0); }
+            100% { bottom: 100vh; transform: translateX(100px); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Добро пожаловать в Бикини Боттом!</h1>
+
+    <div class="gallery">
+        <img id="image" src="https://i.pinimg.com/564x/a6/7a/77/a67a77eaf8ed38c910f4521261f954b3.jpg" alt="Патрик">
+        
+        <div class="buttons">
+            <button onclick="prevImage()">←</button>
+            <button onclick="nextImage()">→</button>
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button id="patrick-btn" onclick="activatePatrick()">Я Патрик</button>
+    </div>
+
+    <script>
+        const images = [
+            "https://i.pinimg.com/564x/a6/7a/77/a67a77eaf8ed38c910f4521261f954b3.jpg",
+            "https://i.pinimg.com/736x/f9/55/cb/f955cb494a07678d1fe5082e915fd485.jpg",
+            "https://i.ytimg.com/vi/uwyRxK0htpI/maxresdefault.jpg",
+            "https://wallpapers.com/images/hd/funny-patrick-2000-x-1500-picture-0w00mo4duh4wqamk.jpg",
+            "https://i.pinimg.com/236x/4e/1f/b6/4e1fb612df8640b37c4e3dbbfb617056.jpg"
+        ];
+
+        let current = 0;
+
+        function showImage(index) {
+            document.getElementById('image').src = images[index];
+        }
+
+        function nextImage() {
+            current = (current + 1) % images.length;
+            showImage(current);
+        }
+
+        function prevImage() {
+            current = (current - 1 + images.length) % images.length;
+            showImage(current);
+        }
+
+        function activatePatrick() {
+            document.body.classList.add('patrick-mode');
+            document.querySelector('.gallery').style.display = 'none';
+            document.querySelectorAll('.buttons')[1].style.display = 'none';
+            document.querySelector('h1').innerText = 'Я ПАТРИК!!!';
+
+            setInterval(() => {
+                for (let i = 0; i < 5; i++) {
+                    const text = document.createElement('div');
+                    text.className = 'patrick-text';
+                    text.innerText = 'Я Патрик';
+                    text.style.left = Math.random() * 100 + 'vw';
+                    text.style.fontSize = (2 + Math.random() * 3) + 'em';
+                    text.style.animationDuration = (8 + Math.random() * 10) + 's';
+                    document.body.appendChild(text);
+
+                    setTimeout(() => text.remove(), 20000);
+                }
+            }, 500);
+        }
+
+        setInterval(() => {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            bubble.style.width = bubble.style.height = (20 + Math.random() * 60) + 'px';
+            bubble.style.left = Math.random() * 100 + 'vw';
+            bubble.style.animationDuration = (10 + Math.random() * 10) + 's';
+            document.body.appendChild(bubble);
+            setTimeout(() => bubble.remove(), 20000);
+        }, 1000);
+    </script>
+
+</body>
+</html>
